@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Maison Élégance – Draps haut de gamme, vêtements homme et pantalons de qualité. Style, confort et élégance pour votre quotidien.">
+  <meta name="keywords" content="draps luxe, vêtements homme, pantalons premium, linge de lit, mode masculine">
+  <title>Maison Élégance – Linge & Mode Masculine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Web3Forms : envoi direct sans backend ni configuration -->
+  <script>
+    const DESTINATAIRE = 'ismailatoure109@gmail.com';
+  </script>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announcement-bar">
+  🎁 Livraison gratuite dès 25 000 FCFA · Code promo <strong>ELEGANT10</strong> pour -10% sur votre 1ère commande
+  <a href="#" onclick="navigate('catalog')">Découvrir →</a>
+</div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <div class="container navbar__inner">
+    <a class="navbar__logo" href="#" onclick="navigate('home')">Maison<span>.</span>Élégance</a>
+    <ul class="navbar__nav">
+      <li><a href="#" data-page="home" onclick="navigate('home')" class="active">Accueil</a></li>
+      <li><a href="#" data-page="catalog" onclick="navigate('catalog')">Catalogue</a></li>
+      <li><a href="#" onclick="navigate('catalog', 'draps')">Draps</a></li>
+      <li><a href="#" onclick="navigate('catalog', 'vetements')">Vêtements</a></li>
+      <li><a href="#" onclick="navigate('catalog', 'pantalons')">Pantalons</a></li>
+      <li><a href="#" onclick="navigate('catalog','maillots')">Maillots</a></li>
+      <li><a href="#" data-page="about" onclick="navigate('about')">À propos</a></li>
+      <li><a href="#" data-page="contact" onclick="navigate('contact')">Contact</a></li>
+    </ul>
+    <div class="navbar__search">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+      <input type="text" placeholder="Rechercher…" class="search-input">
+    </div>
+    <div class="navbar__actions">
+      <button class="icon-btn" onclick="navigate('cart')" title="Panier">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="21" r="1"></circle><circle cx="20" cy="21" r="1"></circle><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path></svg>
+        <span class="cart-badge" style="display:none">0</span>
+      </button>
+      <button class="icon-btn" onclick="document.getElementById('account-modal').classList.add('active')" title="Mon compte">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      </button>
+    </div>
+    <button class="hamburger" onclick="toggleMobileMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu-overlay" id="mobile-menu-overlay" onclick="toggleMobileMenu()"></div>
+<div class="mobile-menu" id="mobile-menu">
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <span class="navbar__logo" style="font-size:1.3rem">Maison<span style="color:var(--blue)">.</span>Élégance</span>
+    <button onclick="toggleMobileMenu()" style="border:none;background:none;font-size:24px;cursor:pointer">×</button>
+  </div>
+  <div class="navbar__search" style="margin-top:20px;width:100%">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+    <input type="text" placeholder="Rechercher…" class="search-input" style="width:100%">
+  </div>
+  <div class="mobile-menu__links">
+    <a href="#" onclick="navigate('home');toggleMobileMenu()">Accueil <span>→</span></a>
+    <a href="#" onclick="navigate('catalog');toggleMobileMenu()">Catalogue <span>→</span></a>
+    <a href="#" onclick="navigate('catalog','draps');toggleMobileMenu()">Draps <span>→</span></a>
+    <a href="#" onclick="navigate('catalog','vetements');toggleMobileMenu()">Vêtements Homme <span>→</span></a>
+    <a href="#" onclick="navigate('catalog','pantalons');toggleMobileMenu()">Pantalons <span>→</span></a>
+    <a href="#" onclick="navigate('catalog','maillots');toggleMobileMenu()">Maillots de foot <span>→</span></a>
+    <a href="#" onclick="navigate('about');toggleMobileMenu()">À Propos <span>→</span></a>
+    <a href="#" onclick="navigate('contact');toggleMobileMenu()">Contact <span>→</span></a>
+    <a href="#" onclick="navigate('cart');toggleMobileMenu()">Mon Panier <span>→</span></a>
+  </div>
+</div>
+
+<!-- ==================== PAGE : HOME ==================== -->
+<div class="page active" id="page-home">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero__content">
+      <div class="hero__label">Collection Printemps 2025</div>
+      <h1 class="hero__title">L'élégance au <em>quotidien</em></h1>
+      <p class="hero__subtitle">Draps tie-dye AL MOUNA, maillots de football et mode masculine. Chaque pièce pensée pour sublimer votre confort et votre style.</p>
+      <div class="hero__cta">
+        <button class="btn btn-primary btn-lg" onclick="navigate('catalog')">
+          Découvrir la collection
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+        </button>
+        <button class="btn btn-outline btn-lg" onclick="navigate('about')">Notre histoire</button>
+      </div>
+    </div>
+    <div class="hero__image">
+      <img src="images/drap3.jpg" alt="Draps AL MOUNA">
+      <div class="hero__badge">
+        <div class="hero__badge-label">Dès</div>
+        <div class="hero__badge-value">5000 FCFA</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust-bar">
+    <div class="container trust-bar__inner">
+      <div class="trust-item reveal">
+        <div class="trust-item__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"></path></svg>
+        </div>
+        <div>
+          <div class="trust-item__title">Livraison rapide</div>
+          <div class="trust-item__desc">Gratuite dès 25 000 FCFA · 2-4 jours</div>
+        </div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-item__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"></polyline><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></svg>
+        </div>
+        <div>
+          <div class="trust-item__title">Retour gratuit</div>
+          <div class="trust-item__desc">30 jours pour changer d'avis</div>
+        </div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-item__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <div>
+          <div class="trust-item__title">Paiement sécurisé</div>
+          <div class="trust-item__desc">SSL · Wave, Orange Money, PayPal</div>
+        </div>
+      </div>
+      <div class="trust-item reveal">
+        <div class="trust-item__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        </div>
+        <div>
+          <div class="trust-item__title">Qualité garantie</div>
+          <div class="trust-item__desc">Matières certifiées OEKO-TEX</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CATEGORIES -->
+  <section class="section">
+    <div class="section-header container">
+      <div class="section-header__tag">Collections</div>
+      <h2 class="section-header__title">Explorez nos univers</h2>
+      <p class="section-header__sub">Du linge de lit luxueux à la mode masculine contemporaine</p>
+    </div>
+    <div class="categories">
+      <div class="category-card" onclick="navigate('catalog', 'draps')">
+        <img src="images/drap4.jpg" alt="Draps AL MOUNA">
+        <div class="category-card__overlay">
+          <div class="category-card__label">Linge de maison</div>
+          <div class="category-card__title">Draps & Literie</div>
+          <div class="category-card__btn">Voir la collection →</div>
+        </div>
+      </div>
+      <div class="category-card" onclick="navigate('catalog', 'vetements')">
+        <img src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=800&q=80" alt="Vêtements Homme">
+        <div class="category-card__overlay">
+          <div class="category-card__label">Mode masculine</div>
+          <div class="category-card__title">Vêtements Homme</div>
+          <div class="category-card__btn">Voir la collection →</div>
+        </div>
+      </div>
+      <div class="category-card" onclick="navigate('catalog', 'maillots')">
+        <img src="images/maillot9.jpg" alt="Maillots Football" style="object-position:top">
+        <div class="category-card__overlay">
+          <div class="category-card__label">Football</div>
+          <div class="category-card__title">Maillots de Foot</div>
+          <div class="category-card__btn">Voir la collection →</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS -->
+  <section class="section container">
+    <div class="products-header">
+      <div>
+        <div class="section-header__tag" style="text-align:left;margin-bottom:6px">Sélection</div>
+        <h2>Nos best-sellers</h2>
+      </div>
+      <button class="btn btn-ghost" onclick="navigate('catalog')">Tout voir →</button>
+    </div>
+    <div class="products-grid" id="featured-products"></div>
+  </section>
+
+  <!-- PROMO BANNER -->
+  <div class="container">
+    <div class="promo-banner">
+      <div class="promo-banner__content">
+        <div class="promo-banner__tag">Offre Limitée</div>
+        <h2 class="promo-banner__title">Jusqu'à -30% sur le linge de lit</h2>
+        <p class="promo-banner__desc">Profitez de nos meilleures offres sur les draps AL MOUNA et les maillots de football. Qualité premium.</p>
+        <button class="btn btn-outline" style="color:white;border-color:white;" onclick="navigate('catalog','draps')">Profiter de l'offre →</button>
+      </div>
+      <div class="promo-banner__image">
+        <img src="images/drap5.jpg" alt="Promotion Draps">
+        <div class="promo-badge">
+          <span class="promo-badge__percent">-30%</span>
+          <span class="promo-badge__off">OFF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-header__tag">Témoignages</div>
+        <h2 class="section-header__title">Ce que disent nos clients</h2>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <div class="testimonial-card__text">"Les draps sont d'une qualité incroyable. On se croirait dans un hôtel 5 étoiles chaque nuit. Je recommande sans hésitation."</div>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" style="background:var(--blue-pale);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--blue)">S</div>
+            <div>
+              <div class="testimonial-card__name">Sophie M.</div>
+              <div class="testimonial-card__date">14 mars 2025 · Achat vérifié</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-card__stars">★★★★★</div>
+          <div class="testimonial-card__text">"Le costume est parfaitement coupé. Les finitions sont impeccables et le tissu est d'excellente qualité. Très satisfait de mon achat."</div>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" style="background:var(--beige);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--gray-600)">P</div>
+            <div>
+              <div class="testimonial-card__name">Pierre D.</div>
+              <div class="testimonial-card__date">28 fév. 2025 · Achat vérifié</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-card__stars">★★★★☆</div>
+          <div class="testimonial-card__text">"Service client réactif et produits conformes à la description. La housse de couette en lin est sublime, dommage juste pour le délai."</div>
+          <div class="testimonial-card__author">
+            <div class="testimonial-card__avatar" style="background:#F0F7EE;display:flex;align-items:center;justify-content:center;font-weight:600;color:#2D4A35">L</div>
+            <div>
+              <div class="testimonial-card__name">Lucie V.</div>
+              <div class="testimonial-card__date">10 jan. 2025 · Achat vérifié</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter">
+    <div class="container">
+      <div class="section-header__tag" style="color:rgba(255,255,255,0.6)">Newsletter</div>
+      <h2>Rejoignez la communauté</h2>
+      <p>Recevez nos nouveautés, offres exclusives et conseils style en avant-première.</p>
+      <div class="newsletter-form">
+        <input type="email" placeholder="Votre adresse email">
+        <button class="btn btn-primary" onclick="showToast('✓ Inscription réussie ! Bienvenue.')">S'inscrire</button>
+      </div>
+      <p style="font-size:12px;color:rgba(255,255,255,0.4);margin-top:12px">Pas de spam. Désabonnement en 1 clic.</p>
+    </div>
+  </section>
+</div>
+
+<!-- ==================== PAGE : CATALOG ==================== -->
+<div class="page" id="page-catalog">
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="#" onclick="navigate('home')">Accueil</a><span>/</span>Catalogue</div>
+      <h1>Notre Catalogue</h1>
+      <p>Découvrez toute notre sélection de produits</p>
+    </div>
+  </div>
+
+  <div class="container section">
+    <div class="catalog-layout">
+      <!-- FILTERS -->
+      <aside class="filters-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px">
+          <h3 style="font-size:1rem;font-family:var(--font-body);font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Filtres</h3>
+          <button class="btn-ghost btn" style="font-size:12px;padding:4px 0" onclick="filters={category:'all',maxPrice:500,sizes:[],colors:[]};renderCatalog()">Réinitialiser</button>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__title">Catégories</div>
+          <div class="filter-options">
+            <label class="filter-option" onclick="setCategory('all')">
+              <div class="filter-checkbox"></div>
+              <span>Tous les produits</span>
+            </label>
+            <label class="filter-option" onclick="setCategory('draps')">
+              <div class="filter-checkbox"></div>
+              <span>Linge de lit & Draps</span>
+            </label>
+            <label class="filter-option" onclick="setCategory('vetements')">
+              <div class="filter-checkbox"></div>
+              <span>Vêtements Homme</span>
+            </label>
+            <label class="filter-option" onclick="setCategory('pantalons')">
+              <div class="filter-checkbox"></div>
+              <span>Pantalons</span>
+            </label>
+            <label class="filter-option" onclick="setCategory('maillots')">
+              <div class="filter-checkbox"></div>
+              <span>Maillots de football</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__title">Prix maximum</div>
+          <div class="price-range">
+            <input type="range" min="5000" max="80000" value="80000" oninput="setPriceMax(this.value)">
+            <div class="price-range-labels"><span>5 000 FCFA</span><span id="price-label">80 000 FCFA</span></div>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__title">Taille</div>
+          <div class="size-options">
+            <button class="size-btn">XS</button>
+            <button class="size-btn">S</button>
+            <button class="size-btn">M</button>
+            <button class="size-btn">L</button>
+            <button class="size-btn">XL</button>
+            <button class="size-btn">XXL</button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__title">Couleur</div>
+          <div class="color-options">
+            <button class="color-filter-btn" style="background:#FAFAFA;border:1px solid #ccc" title="Blanc"></button>
+            <button class="color-filter-btn" style="background:#1A1A2E" title="Marine"></button>
+            <button class="color-filter-btn" style="background:#E8DDD0" title="Beige"></button>
+            <button class="color-filter-btn" style="background:#2D3A2D" title="Vert"></button>
+            <button class="color-filter-btn" style="background:#4A4A4A" title="Gris"></button>
+            <button class="color-filter-btn" style="background:#4A3A2A" title="Marron"></button>
+          </div>
+        </div>
+
+        <div class="filter-group">
+          <div class="filter-group__title">Trier par</div>
+          <select onchange="setSortOrder(this.value)" style="width:100%;padding:10px;border:1px solid var(--gray-200);border-radius:4px;font-family:var(--font-body);font-size:14px;background:white;color:var(--black)">
+            <option value="featured">En vedette</option>
+            <option value="price-asc">Prix croissant</option>
+            <option value="price-desc">Prix décroissant</option>
+            <option value="rating">Mieux notés</option>
+            <option value="new">Nouveautés</option>
+          </select>
+        </div>
+
+        <!-- Promo block in sidebar -->
+        <div style="background:var(--blue);border-radius:var(--radius-md);padding:20px;color:white;margin-top:8px">
+          <div style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:8px">Code promo</div>
+          <div style="font-family:var(--font-display);font-size:1.4rem;margin-bottom:6px">ELEGANT10</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.7)">-10% sur votre première commande</div>
+        </div>
+      </aside>
+
+      <!-- PRODUCTS -->
+      <div>
+        <div class="products-header">
+          <span class="products-header__count" id="product-count">12 produits</span>
+          <div style="display:flex;gap:8px;align-items:center">
+            <span style="font-size:13px;color:var(--gray-400)">Vue :</span>
+            <button class="icon-btn" title="Grille">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- QUICK CATS -->
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px">
+          <button class="size-btn active" data-cat="all" onclick="setCategory('all');document.querySelectorAll('[data-cat]').forEach(b=>b.classList.toggle('active',b.dataset.cat==='all'))">Tout</button>
+          <button class="size-btn" data-cat="draps" onclick="setCategory('draps')">Linge de lit</button>
+          <button class="size-btn" data-cat="vetements" onclick="setCategory('vetements')">Vêtements</button>
+          <button class="size-btn" data-cat="pantalons" onclick="setCategory('pantalons')">Pantalons</button>
+          <button class="size-btn" data-cat="maillots" onclick="setCategory('maillots')">Maillots</button>
+        </div>
+
+        <div class="products-grid" id="catalog-grid"></div>
+        <div class="pagination">
+          <button class="page-btn active">1</button>
+          <button class="page-btn">2</button>
+          <button class="page-btn">3</button>
+          <button class="page-btn">→</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE : PRODUCT DETAIL ==================== -->
+<div class="page" id="page-product">
+  <div class="container">
+    <div style="padding:20px 0 8px">
+      <div class="breadcrumb">
+        <a href="#" onclick="navigate('home')">Accueil</a><span>/</span>
+        <a href="#" onclick="navigate('catalog')">Catalogue</a><span>/</span>
+        <span>Produit</span>
+      </div>
+    </div>
+    <div class="product-detail" id="product-detail-content"></div>
+
+    <!-- PRODUCT TABS -->
+    <div data-tabs style="margin: 60px 0">
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="description" onclick="switchTab('description', this)">Description</button>
+        <button class="tab-btn" data-tab="care" onclick="switchTab('care', this)">Entretien</button>
+        <button class="tab-btn" data-tab="reviews" onclick="switchTab('reviews', this)">Avis clients</button>
+        <button class="tab-btn" data-tab="delivery" onclick="switchTab('delivery', this)">Livraison & Retour</button>
+      </div>
+      <div class="tab-content active" data-tab="description">
+        <p style="color:var(--gray-500);line-height:1.9;max-width:720px">Notre sélection incarne l'excellence artisanale. Chaque produit est soigneusement choisi pour allier qualité des matières, durabilité et esthétique. Nous collaborons avec des manufactures européennes certifiées OEKO-TEX pour garantir le respect des normes environnementales et de votre santé.</p>
+      </div>
+      <div class="tab-content" data-tab="care">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;max-width:720px">
+          <div style="display:flex;align-items:center;gap:12px;padding:16px;background:var(--gray-100);border-radius:8px">
+            <span style="font-size:24px">🌡️</span>
+            <div><div style="font-weight:500;font-size:14px">Lavage</div><div style="font-size:13px;color:var(--gray-500)">Machine 40°C, cycle délicat</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:16px;background:var(--gray-100);border-radius:8px">
+            <span style="font-size:24px">♨️</span>
+            <div><div style="font-weight:500;font-size:14px">Repassage</div><div style="font-size:13px;color:var(--gray-500)">Fer moyen sur l'envers</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:16px;background:var(--gray-100);border-radius:8px">
+            <span style="font-size:24px">🚫</span>
+            <div><div style="font-weight:500;font-size:14px">Séchage</div><div style="font-size:13px;color:var(--gray-500)">Ne pas mettre au sèche-linge</div></div>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:16px;background:var(--gray-100);border-radius:8px">
+            <span style="font-size:24px">✋</span>
+            <div><div style="font-weight:500;font-size:14px">Nettoyage</div><div style="font-size:13px;color:var(--gray-500)">Pas de nettoyage à sec</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="tab-content" data-tab="reviews">
+        <div style="max-width:720px" id="product-reviews"></div>
+      </div>
+      <div class="tab-content" data-tab="delivery">
+        <div style="max-width:720px">
+          <div style="display:grid;gap:16px">
+            <div style="padding:20px;border:1px solid var(--gray-200);border-radius:8px">
+              <div style="font-weight:500;margin-bottom:4px">🚚 Livraison Standard (2-4 jours)</div>
+              <div style="font-size:14px;color:var(--gray-500)">Gratuite dès 25 000 FCFA · 5,90€ en dessous</div>
+            </div>
+            <div style="padding:20px;border:1px solid var(--gray-200);border-radius:8px">
+              <div style="font-weight:500;margin-bottom:4px">⚡ Livraison Express (24h)</div>
+              <div style="font-size:14px;color:var(--gray-500)">6435FCFA · Commande avant 14h00</div>
+            </div>
+            <div style="padding:20px;border:1px solid var(--gray-200);border-radius:8px">
+              <div style="font-weight:500;margin-bottom:4px">🔄 Retours gratuits · 30 jours</div>
+              <div style="font-size:14px;color:var(--gray-500)">Étiquette de retour prépayée incluse dans votre colis</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RELATED PRODUCTS -->
+    <div style="margin-bottom:60px">
+      <h2 style="font-size:1.8rem;margin-bottom:32px">Vous aimerez aussi</h2>
+      <div class="products-grid" id="related-products"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE : CART ==================== -->
+<div class="page" id="page-cart">
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="#" onclick="navigate('home')">Accueil</a><span>/</span>Panier</div>
+      <h1>Mon Panier</h1>
+    </div>
+  </div>
+  <div class="container cart-layout">
+    <div>
+      <div class="cart-items" id="cart-items"></div>
+      <div style="margin-top:24px">
+        <button class="btn btn-ghost" onclick="navigate('catalog')">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"></line><polyline points="12 19 5 12 12 5"></polyline></svg>
+          Continuer mes achats
+        </button>
+      </div>
+    </div>
+    <div class="cart-summary">
+      <h3>Résumé de commande</h3>
+      <div id="cart-summary-content"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE : CHECKOUT ==================== -->
+<div class="page" id="page-checkout">
+  <div class="page-header">
+    <div class="container">
+      <h1>Finaliser ma commande</h1>
+      <!-- STEPS -->
+      <div style="display:flex;gap:0;margin-top:20px">
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--blue)">
+          <span style="width:24px;height:24px;background:var(--blue);color:white;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px">1</span>
+          Livraison
+        </div>
+        <div style="flex:1;height:1px;background:var(--gray-200);margin:auto 12px"></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-400)">
+          <span style="width:24px;height:24px;background:var(--gray-200);color:var(--gray-500);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px">2</span>
+          Paiement
+        </div>
+        <div style="flex:1;height:1px;background:var(--gray-200);margin:auto 12px"></div>
+        <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray-400)">
+          <span style="width:24px;height:24px;background:var(--gray-200);color:var(--gray-500);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px">3</span>
+          Confirmation
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container checkout-layout">
+    <div class="checkout-form">
+      <form onsubmit="placeOrder(event)">
+        <div class="form-section">
+          <h3>Informations personnelles</h3>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Prénom *</label>
+              <input id="order-prenom" type="text" placeholder="Jean" required>
+            </div>
+            <div class="form-group">
+              <label>Nom *</label>
+              <input id="order-nom" type="text" placeholder="Dupont" required>
+            </div>
+            <div class="form-group">
+              <label>Email *</label>
+              <input id="order-email" type="email" placeholder="jean@exemple.com" required>
+            </div>
+            <div class="form-group">
+              <label>Téléphone</label>
+              <input id="order-tel" type="tel" placeholder="+33 6 12 34 56 78">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Adresse de livraison</h3>
+          <div class="form-grid full">
+            <div class="form-group">
+              <label>Adresse *</label>
+              <input id="order-adresse" type="text" placeholder="123 rue de la Paix" required>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Code postal *</label>
+              <input id="order-cp" type="text" placeholder="75001" required>
+            </div>
+            <div class="form-group">
+              <label>Ville *</label>
+              <input id="order-ville" type="text" placeholder="Paris" required>
+            </div>
+            <div class="form-group">
+              <label>Pays *</label>
+              <select id="order-pays">
+                <option>Senegal</option>
+                <option>Thies</option>
+                <option>Dakar</option>
+                <option>Autre regions</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Mode de livraison</h3>
+          <div style="display:grid;gap:12px">
+            <label style="display:flex;align-items:center;gap:14px;padding:16px;border:1.5px solid var(--blue);border-radius:8px;cursor:pointer;background:var(--blue-pale)">
+              <input type="radio" name="shipping" checked style="accent-color:var(--blue)">
+              <div style="flex:1"><div style="font-weight:500">Standard (2-4 jours)</div><div style="font-size:13px;color:var(--gray-500)">Gratuite dès 25 000 FCFA</div></div>
+              <div style="font-weight:500">Gratuit</div>
+            </label>
+            <label style="display:flex;align-items:center;gap:14px;padding:16px;border:1.5px solid var(--gray-200);border-radius:8px;cursor:pointer">
+              <input type="radio" name="shipping" style="accent-color:var(--blue)">
+              <div style="flex:1"><div style="font-weight:500">Express (24h)</div><div style="font-size:13px;color:var(--gray-500)">Commande avant 14h</div></div>
+              <div style="font-weight:500">6435FCFA</div>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <h3>Mode de paiement</h3>
+          <div class="payment-methods">
+            <button type="button" class="payment-method active" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(b=>b.classList.remove('active'));this.classList.add('active')">
+              Wave
+            </button>
+            <button type="button" class="payment-method" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(b=>b.classList.remove('active'));this.classList.add('active')">
+              🅿️ PayPal
+            </button>
+            <button type="button" class="payment-method" onclick="this.parentElement.querySelectorAll('.payment-method').forEach(b=>b.classList.remove('active'));this.classList.add('active')">
+              Orange Money
+            </button>
+          </div>
+          <div class="form-grid full">
+            <div class="form-group">
+              <label>Numéro de carte</label>
+              <input type="text" placeholder="•••• •••• •••• ••••" maxlength="19">
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Date d'expiration</label>
+              <input type="text" placeholder="MM/AA" maxlength="5">
+            </div>
+            <div class="form-group">
+              <label>CVV</label>
+              <input type="text" placeholder="•••" maxlength="3">
+            </div>
+          </div>
+          <div class="secure-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            Paiement 100% sécurisé · Vos données sont chiffrées SSL
+          </div>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;justify-content:center;padding:18px">
+          Confirmer la commande →
+        </button>
+      </form>
+    </div>
+
+    <div class="checkout-order-summary">
+      <h3 style="margin-bottom:24px;font-size:1.1rem;font-family:var(--font-body);font-weight:600;letter-spacing:0.06em;text-transform:uppercase">Votre commande</h3>
+      <div id="checkout-order-items"></div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE : ABOUT ==================== -->
+<div class="page" id="page-about">
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="#" onclick="navigate('home')">Accueil</a><span>/</span>À Propos</div>
+      <h1>Notre Histoire</h1>
+      <p>L'élégance comme philosophie, la qualité comme engagement</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="about-hero">
+      <div class="about-hero__image reveal">
+        <img src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?w=800&q=80" alt="Atelier">
+      </div>
+      <div class="reveal">
+        <div class="section-header__tag" style="text-align:left;margin-bottom:12px">Notre mission</div>
+        <h2 style="margin-bottom:20px">Allier luxe accessible<br>et durabilité</h2>
+        <p style="color:var(--gray-500);line-height:1.9;margin-bottom:20px">Fondée en 2018, Maison Élégance est née d'une conviction simple : le confort et le style ne devraient pas être des privilèges. Nous sélectionnons les meilleures matières auprès de fournisseurs certifiés pour vous proposer une mode masculine et un linge de maison d'exception.</p>
+        <p style="color:var(--gray-500);line-height:1.9;margin-bottom:32px">Chaque produit passe par un contrôle qualité rigoureux avant d'arriver chez vous. Nos partenaires européens partagent nos valeurs : respect des travailleurs, impact environnemental maîtrisé et savoir-faire artisanal.</p>
+        <button class="btn btn-primary" onclick="navigate('catalog')">Découvrir nos produits</button>
+      </div>
+    </div>
+
+    <div class="stats-row reveal">
+      <div class="stat-item">
+        <div class="stat-item__num">12K+</div>
+        <div class="stat-item__label">Clients satisfaits</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__num">98%</div>
+        <div class="stat-item__label">Taux de satisfaction</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__num">150+</div>
+        <div class="stat-item__label">Références produits</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-item__num">7 ans</div>
+        <div class="stat-item__label">D'expertise</div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-header__tag">Nos valeurs</div>
+        <h2 class="section-header__title">Ce qui nous guide</h2>
+      </div>
+      <div class="about-values">
+        <div class="value-card reveal">
+          <div class="value-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          </div>
+          <h3>Qualité absolue</h3>
+          <p>Nous ne faisons aucun compromis sur la qualité des matières. Chaque fil, chaque couture est pensée pour durer.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <h3>Fabrication responsable</h3>
+          <p>Nos partenaires sont certifiés GOTS et OEKO-TEX. Nous traçons chaque étape de la chaîne de production.</p>
+        </div>
+        <div class="value-card reveal">
+          <div class="value-card__icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+          </div>
+          <h3>Transparence totale</h3>
+          <p>Prix justes, origines clairement indiquées. Nous croyons que nos clients méritent de savoir ce qu'ils achètent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== PAGE : CONTACT ==================== -->
+<div class="page" id="page-contact">
+  <div class="page-header">
+    <div class="container">
+      <div class="breadcrumb"><a href="#" onclick="navigate('home')">Accueil</a><span>/</span>Contact</div>
+      <h1>Nous Contacter</h1>
+      <p>Notre équipe est disponible du lundi au vendredi, 9h–18h</p>
+    </div>
+  </div>
+  <div class="container contact-layout">
+    <div>
+      <h2 style="margin-bottom:32px">On est là pour vous aider</h2>
+      <div class="contact-info__item reveal">
+        <div class="contact-info__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 15 19.79 19.79 0 0 1 1.58 6.45a2 2 0 0 1 1.84-2.18H5.5A2 2 0 0 1 7.5 6a12.5 12.5 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L6.91 11.9a16 16 0 0 0 6.09 6.09l1.16-1.16a2 2 0 0 1 2.11-.45A12.5 12.5 0 0 0 19 16.86a2 2 0 0 1 1.92 2.06z"></path></svg>
+        </div>
+        <div>
+          <div class="contact-info__title">Téléphone</div>
+          <div class="contact-info__text">+221 78 796 62 99 / 70 579 35 38<br>Lun–Ven 9h–18h</div>
+        </div>
+      </div>
+      <div class="contact-info__item reveal">
+        <div class="contact-info__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+        </div>
+        <div>
+          <div class="contact-info__title">Email</div>
+          <div class="contact-info__text">ismailatoure109@gmail.com<br>Réponse sous 24h</div>
+        </div>
+      </div>
+      <div class="contact-info__item reveal">
+        <div class="contact-info__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+        </div>
+        <div>
+          <div class="contact-info__title">Adresse</div>
+          <div class="contact-info__text">Mbour3<br>Mbour3, Thies</div>
+        </div>
+      </div>
+      <div class="contact-info__item reveal">
+        <div class="contact-info__icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+        </div>
+        <div>
+          <div class="contact-info__title">Horaires</div>
+          <div class="contact-info__text">Lun–Ven : 9h00 – 18h00<br>Sam : 10h00 – 15h00</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form reveal">
+      <h3 style="font-size:1.3rem;margin-bottom:24px">Envoyer un message</h3>
+      <div style="display:grid;gap:16px">
+        <div class="form-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
+          <div class="form-group">
+            <label>Prénom</label>
+            <input id="contact-prenom" type="text" placeholder="Votre prénom">
+          </div>
+          <div class="form-group">
+            <label>Nom</label>
+            <input id="contact-nom" type="text" placeholder="Votre nom">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email</label>
+          <input id="contact-email" type="email" placeholder="votre@email.com">
+        </div>
+        <div class="form-group">
+          <label>Sujet</label>
+          <select id="contact-sujet">
+            <option>Question sur un produit</option>
+            <option>Suivi de commande</option>
+            <option>Retour / échange</option>
+            <option>Partenariat</option>
+            <option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Message</label>
+          <textarea id="contact-message" placeholder="Décrivez votre demande…"></textarea>
+        </div>
+        <button id="contact-submit-btn" class="btn btn-primary btn-lg" style="justify-content:center" onclick="sendContactForm()">
+          Envoyer le message
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="footer__logo">Maison<span>.</span>Élégance</div>
+        <p>L'art de vivre à la française. Linge de lit luxueux et mode masculine de qualité pour les hommes d'aujourd'hui.</p>
+        <div class="footer__social">
+          <button class="social-btn" title="Instagram">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+          </button>
+          <button class="social-btn" title="Facebook">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+          </button>
+          <button class="social-btn" title="Pinterest">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.48 2 12c0 4.24 2.65 7.86 6.39 9.29-.09-.78-.17-1.98.03-2.83.19-.77 1.27-5.41 1.27-5.41s-.32-.65-.32-1.61c0-1.51.87-2.63 1.96-2.63.93 0 1.38.7 1.38 1.54 0 .94-.6 2.34-.91 3.64-.26 1.09.54 1.97 1.61 1.97 1.93 0 3.42-2.04 3.42-4.97 0-2.6-1.87-4.42-4.53-4.42-3.09 0-4.9 2.31-4.9 4.7 0 .93.36 1.93.8 2.47a.32.32 0 0 1 .07.31c-.08.34-.26 1.09-.3 1.24-.05.2-.17.24-.38.15-1.4-.65-2.28-2.7-2.28-4.34 0-3.53 2.57-6.78 7.4-6.78 3.88 0 6.9 2.77 6.9 6.47 0 3.86-2.43 6.97-5.81 6.97-1.13 0-2.2-.59-2.57-1.29l-.7 2.6c-.25.97-.93 2.19-1.39 2.93.1.03.21.05.32.07A10 10 0 0 0 22 12c0-5.52-4.48-10-10-10z"></path></svg>
+          </button>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Collections</h4>
+        <div class="footer__links">
+          <a href="#" onclick="navigate('catalog','draps')">Linge de lit</a>
+          <a href="#" onclick="navigate('catalog','vetements')">Vêtements homme</a>
+          <a href="#" onclick="navigate('catalog','pantalons')">Pantalons</a>
+          <a href="#" onclick="navigate('catalog')">Nouveautés</a>
+          <a href="#" onclick="navigate('catalog')">Promotions</a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Service client</h4>
+        <div class="footer__links">
+          <a href="#" onclick="navigate('contact')">Nous contacter</a>
+          <a href="#">Livraison & délais</a>
+          <a href="#">Retours & échanges</a>
+          <a href="#">Guide des tailles</a>
+          <a href="#">FAQ</a>
+        </div>
+      </div>
+      <div class="footer__col">
+        <h4>Informations</h4>
+        <div class="footer__links">
+          <a href="#" onclick="navigate('about')">À propos</a>
+          <a href="#">Nos engagements</a>
+          <a href="#">Mentions légales</a>
+          <a href="#">CGV</a>
+          <a href="#">Politique de confidentialité</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 Maison Élégance · Tous droits réservés</span>
+      <div class="footer__payments">
+        <span class="payment-icon">VISA</span>
+        <span class="payment-icon">MC</span>
+        <span class="payment-icon">CB</span>
+        <span class="payment-icon">PP</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ==================== MODALS ==================== -->
+
+<!-- Account Modal -->
+<div class="modal-overlay" id="account-modal" onclick="if(event.target===this)this.classList.remove('active')">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('account-modal').classList.remove('active')">×</button>
+    <h2 style="margin-bottom:8px;font-size:1.8rem">Mon compte</h2>
+    <p style="color:var(--gray-500);margin-bottom:28px;font-size:14px">Connectez-vous pour accéder à vos commandes et favoris</p>
+    <div data-tabs>
+      <div class="tabs">
+        <button class="tab-btn active" data-tab="login" onclick="switchTab('login', this)">Connexion</button>
+        <button class="tab-btn" data-tab="register" onclick="switchTab('register', this)">Créer un compte</button>
+      </div>
+      <div class="tab-content active" data-tab="login">
+        <div style="display:grid;gap:14px;margin-top:20px">
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="votre@email.com">
+          </div>
+          <div class="form-group">
+            <label>Mot de passe</label>
+            <input type="password" placeholder="••••••••">
+          </div>
+          <a href="#" style="font-size:13px;color:var(--blue)">Mot de passe oublié ?</a>
+          <button class="btn btn-primary" style="justify-content:center" onclick="showToast('✓ Connexion réussie !');document.getElementById('account-modal').classList.remove('active')">Se connecter</button>
+        </div>
+      </div>
+      <div class="tab-content" data-tab="register">
+        <div style="display:grid;gap:14px;margin-top:20px">
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div class="form-group">
+              <label>Prénom</label>
+              <input type="text" placeholder="Jean">
+            </div>
+            <div class="form-group">
+              <label>Nom</label>
+              <input type="text" placeholder="Dupont">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" placeholder="jean@exemple.com">
+          </div>
+          <div class="form-group">
+            <label>Mot de passe</label>
+            <input type="password" placeholder="8 caractères minimum">
+          </div>
+          <button class="btn btn-primary" style="justify-content:center" onclick="showToast('✓ Compte créé avec succès !');document.getElementById('account-modal').classList.remove('active')">Créer mon compte</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Size Guide Modal -->
+<div class="modal-overlay" id="size-guide-modal" onclick="if(event.target===this)this.classList.remove('active')">
+  <div class="modal" style="max-width:600px">
+    <button class="modal-close" onclick="document.getElementById('size-guide-modal').classList.remove('active')">×</button>
+    <h2 style="margin-bottom:20px;font-size:1.8rem">Guide des tailles</h2>
+    <table style="width:100%;border-collapse:collapse;font-size:14px">
+      <thead>
+        <tr style="background:var(--gray-100)">
+          <th style="padding:12px;text-align:left;border:1px solid var(--gray-200)">Taille</th>
+          <th style="padding:12px;text-align:left;border:1px solid var(--gray-200)">Poitrine (cm)</th>
+          <th style="padding:12px;text-align:left;border:1px solid var(--gray-200)">Taille (cm)</th>
+          <th style="padding:12px;text-align:left;border:1px solid var(--gray-200)">Hanche (cm)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:10px 12px;border:1px solid var(--gray-200)">XS</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">82–86</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">68–72</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">88–92</td></tr>
+        <tr style="background:var(--gray-100)"><td style="padding:10px 12px;border:1px solid var(--gray-200)">S</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">86–90</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">72–76</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">92–96</td></tr>
+        <tr><td style="padding:10px 12px;border:1px solid var(--gray-200)">M</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">90–94</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">76–80</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">96–100</td></tr>
+        <tr style="background:var(--gray-100)"><td style="padding:10px 12px;border:1px solid var(--gray-200)">L</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">94–100</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">80–86</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">100–106</td></tr>
+        <tr><td style="padding:10px 12px;border:1px solid var(--gray-200)">XL</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">100–108</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">86–94</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">106–114</td></tr>
+        <tr style="background:var(--gray-100)"><td style="padding:10px 12px;border:1px solid var(--gray-200)">XXL</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">108–120</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">94–106</td><td style="padding:10px 12px;border:1px solid var(--gray-200)">114–126</td></tr>
+      </tbody>
+    </table>
+    <p style="font-size:13px;color:var(--gray-500);margin-top:16px">💡 En cas de doute, optez pour la taille supérieure. Retour gratuit sous 30 jours.</p>
+  </div>
+</div>
+
+<!-- Order Success Modal -->
+<div class="modal-overlay" id="order-success-modal">
+  <div class="modal" style="text-align:center">
+    <div style="width:72px;height:72px;background:var(--blue-pale);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 24px;color:var(--blue)">
+      <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"></polyline></svg>
+    </div>
+    <h2 style="margin-bottom:12px">Commande confirmée !</h2>
+    <p style="color:var(--gray-500);margin-bottom:8px">Merci pour votre achat. Vous recevrez une confirmation par email dans quelques minutes.</p>
+    <p style="font-size:13px;color:var(--gray-400);margin-bottom:32px">Livraison estimée : 2-4 jours ouvrés</p>
+    <button class="btn btn-primary btn-lg" style="justify-content:center" onclick="document.getElementById('order-success-modal').classList.remove('active');navigate('home')">
+      Retour à l'accueil
+    </button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
